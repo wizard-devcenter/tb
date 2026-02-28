@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Statistici publice{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Statistici publice (fără parolă)</h2>
+  <p>Total cufere: <strong>{{ total }}</strong></p>
+
+  {% if stats %}
+    <table>
+      <thead>
+        <tr><th>Tip cufăr</th><th>Număr</th></tr>
+      </thead>
+      <tbody>
+      {% for item in stats %}
+        <tr>
+          <td>{{ item.chest_type }}</td>
+          <td>{{ item.count }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nu există încă date.</p>
+  {% endif %}
+</section>
+{% endblock %}

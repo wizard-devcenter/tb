@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Login admin{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h2>Autentificare administrator</h2>
+  <form method="post" class="form">
+    <label>Username
+      <input type="text" name="username" required>
+    </label>
+    <label>Parolă
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit">Intră</button>
+  </form>
+</section>
+{% endblock %}
