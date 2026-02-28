@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Administrare statistici{% endblock %}
+{% block content %}
+<section class="card">
+  <h2>Administrare statistici</h2>
+  <p>Total cufere: <strong>{{ total }}</strong></p>
+
+  <form method="post" action="{{ url_for('add_chest') }}" class="form row-form">
+    <label>Tip cufăr
+      <input type="text" name="chest_type" placeholder="Ex: Golden Chest" required>
+    </label>
+    <label>Număr
+      <input type="number" name="amount" min="1" value="1" required>
+    </label>
+    <button type="submit">Adaugă</button>
+  </form>
+
+  {% if stats %}
+    <table>
+      <thead>
+        <tr><th>Tip cufăr</th><th>Număr</th></tr>
+      </thead>
+      <tbody>
+      {% for item in stats %}
+        <tr>
+          <td>{{ item.chest_type }}</td>
+          <td>{{ item.count }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>Nu există încă date.</p>
+  {% endif %}
+</section>
+{% endblock %}
